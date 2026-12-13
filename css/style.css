@@ -660,3 +660,86 @@ button, input, select {
   color: var(--navy);
   margin-bottom: 8px;
 }
+
+/* ---------- DAFTAR PRODUK (US002 & Revisi UT R3) ---------- */
+.search-bar {
+  max-width: 320px;
+  margin-bottom: 16px;
+}
+
+.table-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.product-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.product-table thead {
+  background-color: #F3EFE4;
+}
+
+.product-table th {
+  text-align: left;
+  padding: 12px 16px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.product-table td {
+  padding: 13px 16px;
+  border-top: 1px solid var(--border-light);
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+.product-table tbody tr {
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.product-table tbody tr:hover {
+  background-color: #FAFBFD;
+}
+
+.prod-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.stock-num { font-weight: 700; }
+.stock-zero { color: var(--red); }
+.stock-low  { color: var(--amber); }
+
+/* Revisi UT R3: Kotak keterangan kolom *Min */
+.min-note-box {
+  margin-top: 14px;
+  padding: 12px 16px;
+  background-color: #FFFDF7;
+  border: 1.5px solid var(--gold);
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.table-subhint {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.mobile-product-list {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+}
