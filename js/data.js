@@ -1,15 +1,16 @@
 // ==========================================================================
-// StokKu — Data Store & Seed Data (Toko PlayWithJesus — Final HiFi Sesi 8)
-// Penyimpanan persisten berbasis localStorage agar ringan & tanpa instalasi.
+// StokKu — Data Store Multi-Akun & Seed Data (Toko PlayWithJesus)
+// Data produk, pesanan, riwayat stok & penjualan tersimpan terpisah per akun.
 // ==========================================================================
 
-const STORAGE_KEY = 'stokku_mvp_state_v1';
+const AUTH_STORAGE_KEY = 'stokku_mvp_auth_v2';
+const DATA_STORAGE_PREFIX = 'stokku_mvp_data_v2_';
 
 const BADGE_COLORS = ['#3B5998', '#6A4C93', '#1F6B42', '#C05621', '#8C6D1F', '#2B6CB0', '#0F766E', '#9D174D'];
 
-function getDefaultState() {
+function getDefaultAuthState() {
   return {
-    user: null, // null = belum login; demo akun: rina@email.com / password123
+    currentEmail: null,
     registeredUsers: [
       {
         name: 'Rina',
@@ -18,7 +19,12 @@ function getDefaultState() {
         password: 'password123',
         isDemo: true
       }
-    ],
+    ]
+  };
+}
+
+function getDemoAccountData() {
+  return {
     products: [
       { id: 1, code: 'BC-01', badge: 'BB', color: '#3B5998', name: 'Bible Bingo', price: 45000, stock: 18, min: 5, sold7d: 48 },
       { id: 2, code: 'BC-02', badge: 'WI', color: '#6A4C93', name: 'Who Am I', price: 35000, stock: 12, min: 5, sold7d: 31 },
@@ -69,25 +75,119 @@ function getDefaultState() {
   };
 }
 
-function loadState() {
+function getEmptyAccountData() {
+  return {
+    products: [],
+    nextOrderNum: 1,
+    ordersToday: [],
+    stockHistory: [],
+    dailySales7d: [
+      { day: 'Sen', sold: 0, revenue: 0 },
+      { day: 'Sel', sold: 0, revenue: 0 },
+      { day: 'Rab', sold: 0, revenue: 0 },
+      { day: 'Kam', sold: 0, revenue: 0 },
+      { day: 'Jum', sold: 0, revenue: 0 },
+      { day: 'Sab', sold: 0, revenue: 0 },
+      { day: 'Min', sold: 0, revenue: 0 }
+    ],
+    alertDismissedThisSession: false
+  };
+}
+
+function getAccountDataKey(email) {
+  return DATA_STORAGE_PREFIX + String(email || '').trim().toLowerCase();
+}
+
+function loadAccountData(user) {
+  if (!user) return getEmptyAccountData();
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return getDefaultState();
-    return JSON.parse(raw);
+    const raw = localStorage.getItem(getAccountDataKey(user.email));
+    if (raw) return JSON.parse(raw);
   } catch (e) {
-    return getDefaultState();
+    // fallback below
   }
+  const initial = user.isDemo ? getDemoAccountData() : getEmptyAccountData();
+  localStorage.setItem(getAccountDataKey(user.email), JSON.stringify(initial));
+  return initial;
+}
+
+function loadState() {
+  let auth = getDefaultAuthState();
+  try {
+    const rawAuth = localStorage.getItem(AUTH_STORAGE_KEY);
+    if (rawAuth) {
+      const parsed = JSON.parse(rawAuth);
+      if (parsed && Array.isArray(parsed.registeredUsers)) {
+        auth = parsed;
+      }
+    }
+  } catch (e) {
+    auth = getDefaultAuthState();
+  }
+
+  // Pastikan akun demo rina@email.com selalu tersedia
+  if (!auth.registeredUsers.some(u => u.email.toLowerCase() === 'rina@email.com')) {
+    auth.registeredUsers.unshift(getDefaultAuthState().registeredUsers[0]);
+  }
+
+  const activeUser = auth.currentEmail
+    ? auth.registeredUsers.find(u => u.email.toLowerCase() === auth.currentEmail.toLowerCase()) || null
+    : null;
+
+  const accountData = activeUser ? loadAccountData(activeUser) : getEmptyAccountData();
+
+  return {
+    user: activeUser,
+    registeredUsers: auth.registeredUsers,
+    ...accountData
+  };
 }
 
 function saveState(state) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  const auth = {
+    currentEmail: state.user ? state.user.email.toLowerCase() : null,
+    registeredUsers: state.registeredUsers
+  };
+  localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(auth));
+
+  if (state.user) {
+    const accountData = {
+      products: state.products,
+      nextOrderNum: state.nextOrderNum,
+      ordersToday: state.ordersToday,
+      stockHistory: state.stockHistory,
+      dailySales7d: state.dailySales7d,
+      alertDismissedThisSession: state.alertDismissedThisSession
+    };
+    localStorage.setItem(getAccountDataKey(state.user.email), JSON.stringify(accountData));
+  }
 }
 
-function resetDemoState() {
-  const fresh = getDefaultState();
-  fresh.user = fresh.registeredUsers[0];
-  saveState(fresh);
-  return fresh;
+function attachUserAccountToState(state, user) {
+  const accountData = loadAccountData(user);
+  state.user = user;
+  state.products = accountData.products;
+  state.nextOrderNum = accountData.nextOrderNum;
+  state.ordersToday = accountData.ordersToday;
+  state.stockHistory = accountData.stockHistory;
+  state.dailySales7d = accountData.dailySales7d;
+  state.alertDismissedThisSession = false;
+  saveState(state);
+  return state;
+}
+
+function resetDemoState(currentState) {
+  const activeUser = currentState && currentState.user ? currentState.user : null;
+  if (!activeUser) return loadState();
+  const freshData = activeUser.isDemo ? getDemoAccountData() : getEmptyAccountData();
+  currentState.products = freshData.products;
+  currentState.nextOrderNum = freshData.nextOrderNum;
+  currentState.ordersToday = freshData.ordersToday;
+  currentState.stockHistory = freshData.stockHistory;
+  currentState.dailySales7d = freshData.dailySales7d;
+  currentState.alertDismissedThisSession = false;
+  saveState(currentState);
+  return currentState;
 }
 
 function formatRupiah(num) {
@@ -105,10 +205,12 @@ function getStockStatus(product) {
 }
 
 function generateNextSKU(products) {
-  const prefix = 'AK-';
-  let maxNum = 3;
+  if (!products || products.length === 0) return 'PR-01';
+  const hasAK = products.some(p => String(p.code || '').startsWith('AK-'));
+  const prefix = hasAK ? 'AK-' : 'PR-';
+  let maxNum = 0;
   products.forEach(p => {
-    const m = p.code.match(/(\d+)$/);
+    const m = String(p.code || '').match(/(\d+)$/);
     if (m) {
       const n = parseInt(m[1], 10);
       if (n > maxNum) maxNum = n;

@@ -1,7 +1,9 @@
 # StokKu — Aplikasi Web Manajemen Stok Penjual Online (MVP)
 
-**Tahap Pengembangan:** Sprint 1 — Commit 2 (`US002` | `T2.1`, `T2.2`)
+**Tahap Pengembangan:** Sprint 1 Selesai — Commit 3 (`US003`, `US004` | `T3.1`, `T3.2`, `T4.1`)
 
-## Progres Sprint 1
-- [x] `US001` Autentikasi Login, Daftar 4 isian & Tombol Keluar (Revisi R4)
-- [x] `US002` Halaman Daftar Produk, pencarian cepat, chip status (`• Aman`, `• Menipis`, `• Habis`), keterangan `*Min` (Revisi R3), serta pop-up modal Tambah/Ubah/Hapus Produk dengan generator SKU otomatis & batas minimum bawaan 5.
+## Increment Akhir Sprint 1 (7 Task / 38 Jam)
+- [x] `US001` Login, Daftar 4 isian & Tombol Keluar (Revisi R4)
+- [x] `US002` Daftar Produk, CRUD Modal SKU Otomatis & Catatan `*Min` (Revisi R3)
+- [x] `US003` Catat Pesanan multi-item lintas kanal (WA/IG/Shopee/Lainnya), pemotongan stok otomatis, validasi anti-stok minus, daftar Pesanan hari ini & notifikasi toast 4 detik
+- [x] `US004` Pop-up Peringatan Stok kritis dengan tombol `ABAIKAN` dan `RESTOK`
