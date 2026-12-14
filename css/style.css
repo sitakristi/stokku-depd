@@ -660,3 +660,346 @@ button, input, select {
   color: var(--navy);
   margin-bottom: 8px;
 }
+
+/* ---------- DAFTAR PRODUK (US002 & Revisi UT R3) ---------- */
+.search-bar {
+  max-width: 320px;
+  margin-bottom: 16px;
+}
+
+.table-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.product-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.product-table thead {
+  background-color: #F3EFE4;
+}
+
+.product-table th {
+  text-align: left;
+  padding: 12px 16px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.product-table td {
+  padding: 13px 16px;
+  border-top: 1px solid var(--border-light);
+  font-size: 13px;
+  vertical-align: middle;
+}
+
+.product-table tbody tr {
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.product-table tbody tr:hover {
+  background-color: #FAFBFD;
+}
+
+.prod-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.stock-num { font-weight: 700; }
+.stock-zero { color: var(--red); }
+.stock-low  { color: var(--amber); }
+
+/* Revisi UT R3: Kotak keterangan kolom *Min */
+.min-note-box {
+  margin-top: 14px;
+  padding: 12px 16px;
+  background-color: #FFFDF7;
+  border: 1.5px solid var(--gold);
+  border-radius: var(--radius-sm);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.table-subhint {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.mobile-product-list {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ---------- CATAT PESANAN (US003) & PERINGATAN STOK (US004) ---------- */
+.two-col-grid {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.channel-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.channel-chip {
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid #CBD5E1;
+  background-color: var(--white);
+  color: var(--navy);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.channel-chip.active {
+  background-color: var(--navy);
+  border-color: var(--navy);
+  color: var(--white);
+}
+
+.order-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.order-item-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  background-color: #FAFBFD;
+  border: 1px solid #CBD5E1;
+  border-radius: var(--radius-sm);
+}
+
+.order-item-row.has-error {
+  background-color: #FFF5F5;
+  border-color: var(--red);
+  border-width: 1.5px;
+}
+
+.order-item-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+
+.order-item-select {
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+  width: 100%;
+  cursor: pointer;
+}
+
+.order-item-select:focus {
+  outline: none;
+}
+
+.order-item-stock {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.order-item-row.has-error .order-item-stock {
+  color: var(--red);
+  font-weight: 600;
+}
+
+.qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--white);
+  border: 1px solid #CBD5E1;
+  border-radius: var(--radius-sm);
+  padding: 2px 4px;
+}
+
+.qty-btn {
+  width: 26px;
+  height: 26px;
+  border: none;
+  background: none;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--navy);
+  cursor: pointer;
+}
+
+.qty-input {
+  width: 38px;
+  text-align: center;
+  border: none;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.qty-input:focus { outline: none; }
+
+.btn-remove-row {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 16px;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.btn-remove-row:hover { color: var(--red); }
+
+.btn-add-item {
+  background: none;
+  border: none;
+  color: var(--gold-text);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 4px 0;
+  margin-bottom: 14px;
+}
+
+.order-total-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy);
+  padding: 10px 0 14px;
+  border-top: 1px solid var(--border-light);
+}
+
+.order-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.order-summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  background-color: #FAFBFD;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+}
+
+.order-summary-row.highlight-new {
+  background-color: #FFFDF7;
+  border-color: var(--gold);
+}
+
+.order-summary-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.order-customer {
+  font-weight: 700;
+  color: var(--navy);
+  font-size: 13px;
+}
+
+.order-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Alert Modal (US004) */
+.alert-badge-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: var(--amber-bg);
+  color: var(--amber);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.alert-critical-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  background-color: #FFF5F5;
+  border: 1px solid #FEB2B2;
+  border-radius: var(--radius-sm);
+  margin: 14px 0 12px;
+}
+
+.alert-other-text {
+  font-size: 12.5px;
+  color: var(--amber);
+  font-weight: 500;
+}
+
+/* Penyesuaian skala logo StokKu pada panel kiri Login/Daftar */
+.auth-brand .brand-logo {
+  gap: 14px;
+  margin-bottom: 32px;
+}
+
+.auth-brand .logo-mark {
+  width: 36px;
+  height: 36px;
+  border-width: 3.5px;
+  border-radius: 8px;
+}
+
+.auth-brand .logo-text {
+  font-size: 30px;
+  letter-spacing: -0.4px;
+}
+
+/* Jaga kolom Kode, Harga (Rp), Stok, Min*, dan Status tetap 1 baris */
+.table-card {
+  overflow-x: auto;
+}
+
+.product-table th:not(:first-child),
+.product-table td:not(:first-child) {
+  white-space: nowrap;
+}
+
+.prod-cell {
+  min-width: 170px;
+}

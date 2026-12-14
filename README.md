@@ -1,9 +1,9 @@
 # StokKu — Aplikasi Web Manajemen Stok Penjual Online (MVP)
 
-**Tahap Pengembangan:** Sprint 1 — Commit 1 (`US001` | `T1.1`, `T1.2`)
+**Tahap Pengembangan:** Sprint 1 Selesai — Commit 3 (`US003`, `US004` | `T3.1`, `T3.2`, `T4.1`)
 
-## Fitur yang Diselesaikan pada Commit Ini
-- Setup struktur proyek web (`index.html`, `css/style.css`, `js/data.js`, `js/app.js`) dan Design System (Navy `#1B2B4B`, Emas `#E3A21A`, Krem `#FAF6EC`, font DM Sans).
-- Halaman Login (`/login`) dan Daftar Gratis (`/daftar`) 4 isian tanpa kartu kredit.
-- Sistem autentikasi sesi berbasis `localStorage` dengan validasi kata sandi minimal 8 karakter.
-- Sidebar navigasi dengan tombol **Keluar** berbingkai emas & ikon pintu keluar (Revisi UT R4).
+## Increment Akhir Sprint 1 (7 Task / 38 Jam)
+- [x] `US001` Login, Daftar 4 isian & Tombol Keluar (Revisi R4)
+- [x] `US002` Daftar Produk, CRUD Modal SKU Otomatis & Catatan `*Min` (Revisi R3)
+- [x] `US003` Catat Pesanan multi-item lintas kanal (WA/IG/Shopee/Lainnya), pemotongan stok otomatis, validasi anti-stok minus, daftar Pesanan hari ini & notifikasi toast 4 detik
+- [x] `US004` Pop-up Peringatan Stok kritis dengan tombol `ABAIKAN` dan `RESTOK`
