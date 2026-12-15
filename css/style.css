@@ -1178,6 +1178,108 @@ button, input, select {
   color: var(--text-muted);
 }
 
+/* ---------- LAPORAN PENJUALAN (US007) ---------- */
+.report-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.report-select {
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid #CBD5E1;
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.report-main-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.daily-chart {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  align-items: end;
+  gap: 12px;
+  height: 210px;
+  padding-top: 26px;
+}
+
+.chart-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  gap: 6px;
+}
+
+.chart-val {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.chart-bar {
+  width: 100%;
+  max-width: 44px;
+  background-color: #8E9AAF;
+  border-radius: 5px 5px 3px 3px;
+  transition: height 0.3s ease;
+}
+
+.chart-bar.peak {
+  background-color: var(--gold);
+}
+
+.chart-day {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.chart-day.peak {
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.report-group-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 0 0 10px;
+}
+
+.report-group-title.spaced {
+  margin-top: 18px;
+}
+
+.saran-box {
+  background-color: #FFFDF7;
+  border: 1.5px solid var(--gold);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+}
+
+.saran-box strong {
+  display: block;
+  color: var(--navy);
+  font-size: 13.5px;
+  margin-bottom: 4px;
+}
+
+.saran-box p {
+  font-size: 13px;
+  color: var(--navy);
+  line-height: 1.55;
+}
+
 /* Penyesuaian skala logo StokKu pada panel kiri Login/Daftar */
 .auth-brand .brand-logo {
   gap: 14px;
@@ -1340,4 +1442,83 @@ button, input, select {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
+}
+
+/* ---------- INTERACTIVE REPORT METRIC CARDS & MODALS (SPRINT 2) ---------- */
+.metric-sub {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 5px;
+  font-weight: 500;
+}
+
+.metric-card.gold-border .metric-sub {
+  color: var(--amber);
+  font-weight: 600;
+}
+
+.chart-col.clickable-bar {
+  cursor: pointer;
+}
+
+.chart-col.clickable-bar:hover .chart-bar {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+
+.chart-bar {
+  transition: height 0.3s ease, transform 0.15s ease, opacity 0.15s ease;
+}
+
+.report-modal-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.report-tab-chip {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid #CBD5E1;
+  background-color: var(--white);
+  color: var(--navy);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.report-tab-chip.active {
+  background-color: var(--navy);
+  border-color: var(--navy);
+  color: var(--white);
+}
+
+.peak-highlight-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  background-color: #FFF8E1;
+  border: 1.5px solid var(--gold);
+  border-radius: var(--radius-md);
+  margin-bottom: 14px;
+}
+
+.day-breakdown-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  background-color: #FAFBFD;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+}
+
+.day-breakdown-row.is-peak-row {
+  background-color: #FFFDF7;
+  border-color: var(--gold);
+  border-width: 1.5px;
 }

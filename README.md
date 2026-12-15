@@ -1,7 +1,8 @@
 # StokKu — Aplikasi Web Manajemen Stok Penjual Online (MVP)
 
-**Tahap Pengembangan:** Sprint 2 — Commit 4 (`US005`, `US006` | `T5.1`, `T5.2`, `T6.1`, `T6.2`)
+**Tahap Pengembangan:** Sprint 2 — Commit 5 (`US007` | `T7.1`, `T7.2`)
 
 ## Progres Sprint 2
-- [x] `US005` Halaman Dashboard satu layar lengkap dengan 3 kartu metrik, panel Perlu restock terurut kritis, Barang terlaris + chip sisa stok (Revisi R1), dan kartu Pesanan hari ini (Revisi R2)
-- [x] `US006` Halaman Stok Masuk / Keluar dengan 3 mode (`MASUK`, `KELUAR`, `SESUAIKAN`), autofill dari tombol `RESTOK`, pratinjau stok baru, dan panel Riwayat terbaru
+- [x] `US005` Dashboard lengkap (Revisi R1 & R2)
+- [x] `US006` Stok Masuk / Keluar / Sesuaikan & Riwayat
+- [x] `US007` Laporan Penjualan (filter 7/30 hari, grafik batang harian sorotan emas hari tersibuk, daftar Terlaris vs Kurang laku, kotak Saran evaluasi, dan fitur Unduh CSV)

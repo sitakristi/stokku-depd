@@ -71,6 +71,14 @@ function getDemoAccountData() {
       { day: 'Sab', sold: 28, revenue: 1085000 },
       { day: 'Min', sold: 16, revenue: 615000 }
     ],
+    salesHistory7d: [
+      { id: '006', day: 'Sab', channel: 'WA', channelFull: 'WhatsApp', customer: 'Ibu Ruth', items: [{ productId: 1, name: 'Bible Bingo', qty: 6, price: 45000 }, { productId: 2, name: 'Who Am I', qty: 4, price: 35000 }], totalItems: 10, totalPrice: 410000, status: 'sent' },
+      { id: '005', day: 'Sab', channel: 'SP', channelFull: 'Shopee', customer: 'Kak Grace', items: [{ productId: 1, name: 'Bible Bingo', qty: 8, price: 45000 }, { productId: 3, name: 'How Well Do You Know the Bible?', qty: 4, price: 50000 }], totalItems: 12, totalPrice: 560000, status: 'sent' },
+      { id: '004', day: 'Jum', channel: 'IG', channelFull: 'Instagram', customer: 'Pak Andre', items: [{ productId: 2, name: 'Who Am I', qty: 7, price: 35000 }, { productId: 4, name: 'Head Band', qty: 5, price: 30000 }], totalItems: 12, totalPrice: 395000, status: 'sent' },
+      { id: '003', day: 'Kam', channel: 'WA', channelFull: 'WhatsApp', customer: 'Bu Ester', items: [{ productId: 1, name: 'Bible Bingo', qty: 10, price: 45000 }, { productId: 4, name: 'Head Band', qty: 6, price: 30000 }], totalItems: 16, totalPrice: 630000, status: 'sent' },
+      { id: '002', day: 'Sel', channel: 'SP', channelFull: 'Shopee', customer: 'Kak Daniel', items: [{ productId: 2, name: 'Who Am I', qty: 9, price: 35000 }, { productId: 3, name: 'How Well Do You Know the Bible?', qty: 5, price: 50000 }], totalItems: 14, totalPrice: 565000, status: 'sent' },
+      { id: '001', day: 'Sen', channel: 'WA', channelFull: 'WhatsApp', customer: 'Ibu Maria', items: [{ productId: 1, name: 'Bible Bingo', qty: 12, price: 45000 }, { productId: 4, name: 'Head Band', qty: 4, price: 30000 }], totalItems: 16, totalPrice: 660000, status: 'sent' }
+    ],
     alertDismissedThisSession: false
   };
 }
@@ -78,6 +86,7 @@ function getDemoAccountData() {
 function getEmptyAccountData() {
   return {
     products: [],
+    salesHistory7d: [],
     nextOrderNum: 1,
     ordersToday: [],
     stockHistory: [],
@@ -135,6 +144,9 @@ function loadState() {
     : null;
 
   const accountData = activeUser ? loadAccountData(activeUser) : getEmptyAccountData();
+  if (activeUser && activeUser.isDemo && !Array.isArray(accountData.salesHistory7d)) {
+    accountData.salesHistory7d = getDemoAccountData().salesHistory7d;
+  }
 
   return {
     user: activeUser,
@@ -157,6 +169,7 @@ function saveState(state) {
       ordersToday: state.ordersToday,
       stockHistory: state.stockHistory,
       dailySales7d: state.dailySales7d,
+      salesHistory7d: state.salesHistory7d || [],
       alertDismissedThisSession: state.alertDismissedThisSession
     };
     localStorage.setItem(getAccountDataKey(state.user.email), JSON.stringify(accountData));
@@ -171,6 +184,7 @@ function attachUserAccountToState(state, user) {
   state.ordersToday = accountData.ordersToday;
   state.stockHistory = accountData.stockHistory;
   state.dailySales7d = accountData.dailySales7d;
+  state.salesHistory7d = Array.isArray(accountData.salesHistory7d) ? accountData.salesHistory7d : (user.isDemo ? getDemoAccountData().salesHistory7d : []);
   state.alertDismissedThisSession = false;
   saveState(state);
   return state;
@@ -185,6 +199,7 @@ function resetDemoState(currentState) {
   currentState.ordersToday = freshData.ordersToday;
   currentState.stockHistory = freshData.stockHistory;
   currentState.dailySales7d = freshData.dailySales7d;
+  currentState.salesHistory7d = freshData.salesHistory7d || [];
   currentState.alertDismissedThisSession = false;
   saveState(currentState);
   return currentState;
