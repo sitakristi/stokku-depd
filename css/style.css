@@ -1280,6 +1280,222 @@ button, input, select {
   line-height: 1.55;
 }
 
+/* ---------- RESPONSIF MOBILE (US008: <= 768px) ---------- */
+.mobile-topbar {
+  display: none;
+}
+
+.mobile-bottom-nav {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .auth-wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-brand {
+    display: none;
+  }
+
+  .auth-mobile-logo {
+    display: flex;
+  }
+
+  .auth-mobile-slogan {
+    display: block;
+  }
+
+  .auth-card {
+    padding: 28px 22px;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .mobile-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 54px;
+    background-color: var(--navy);
+    color: var(--white);
+    padding: 0 16px;
+    z-index: 50;
+  }
+
+  .mobile-topbar-title {
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  .mobile-logout-btn {
+    background-color: var(--navy-hover);
+    border: 1px solid var(--gold);
+    border-radius: var(--radius-sm);
+    color: var(--white);
+    padding: 5px 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+  }
+
+  .main-content {
+    margin-left: 0;
+    padding: 68px 14px 86px;
+  }
+
+  .page-header {
+    margin-bottom: 14px;
+  }
+
+  .page-title {
+    font-size: 20px;
+  }
+
+  .metrics-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .metric-card {
+    padding: 12px 10px;
+  }
+
+  .metric-label {
+    font-size: 11px;
+  }
+
+  .metric-value {
+    font-size: 20px;
+  }
+
+  .dashboard-mid-grid,
+  .two-col-grid,
+  .report-main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bestseller-row {
+    grid-template-columns: 95px 1fr auto auto;
+    gap: 6px;
+  }
+
+  .table-card {
+    display: none;
+  }
+
+  .mobile-product-list {
+    display: flex;
+  }
+
+  .mobile-prod-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 13px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+  }
+
+  .mobile-prod-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .mobile-prod-name {
+    font-weight: 700;
+    color: var(--navy);
+    font-size: 13.5px;
+  }
+
+  .mobile-prod-meta {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .mobile-prod-right {
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+  }
+
+  .mobile-prod-stock {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+
+  .mobile-bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 62px;
+    background-color: var(--white);
+    border-top: 1px solid var(--border);
+    z-index: 50;
+  }
+
+  .mobile-nav-btn {
+    background: none;
+    border: none;
+    border-top: 3px solid transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    font-size: 10.5px;
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+
+  .mobile-nav-btn.active {
+    border-top-color: var(--gold);
+    color: var(--navy);
+    font-weight: 700;
+  }
+
+  .mobile-nav-btn svg {
+    width: 18px;
+    height: 18px;
+    stroke: var(--text-muted);
+  }
+
+  .mobile-nav-btn.active svg {
+    stroke: var(--gold);
+  }
+
+  .toast {
+    left: 14px;
+    right: 14px;
+    bottom: 74px;
+  }
+
+  .form-row-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* Penyesuaian skala logo StokKu pada panel kiri Login/Daftar */
 .auth-brand .brand-logo {
   gap: 14px;

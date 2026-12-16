@@ -110,6 +110,8 @@ function initAuthEvents() {
   };
 
   document.getElementById('logoutBtn').addEventListener('click', handleLogout);
+  const mobLogout = document.getElementById('mobileLogoutBtn');
+  if (mobLogout) mobLogout.addEventListener('click', handleLogout);
 
   document.getElementById('resetDemoBtn').addEventListener('click', () => {
     const isDemo = state.user && state.user.isDemo;
@@ -149,13 +151,18 @@ function navigateTo(page) {
 }
 
 function updateNavActive() {
-  document.querySelectorAll('.nav-item').forEach(btn => {
+  document.querySelectorAll('.nav-item, .mobile-nav-btn').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.page === currentPage);
   });
+  const mobTitle = document.getElementById('mobilePageTitle');
+  if (mobTitle) {
+    const map = { dashboard: 'Dashboard', produk: 'Daftar Produk', stok: 'Stok Masuk / Keluar', pesanan: 'Catat Pesanan', laporan: 'Laporan Penjualan' };
+    mobTitle.textContent = map[currentPage] || 'StokKu';
+  }
 }
 
 function initNavEvents() {
-  document.querySelectorAll('.nav-item').forEach(btn => {
+  document.querySelectorAll('.nav-item, .mobile-nav-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       if (btn.dataset.page === 'produk') productStockFilter = 'all';
       navigateTo(btn.dataset.page);
@@ -1378,7 +1385,7 @@ function openReportPeakDayModal(mult, highlightShortDay = null) {
       <div class="day-breakdown-row ${isPeak || isFocused ? 'is-peak-row' : ''}">
         <div style="display:flex;align-items:center;gap:8px;">
           <span style="font-weight:700;color:var(--navy);font-size:13px;min-width:64px;">${d.fullDay}</span>
-          ${isPeak ? '<span class="chip chip-gold">★ Hari Tersibuk</span>' : ''}
+          ${isPeak ? '<span class="chip chip-gold">★ Hari Tersibuk</span>' : (d.day === 'Sab' && d.sold === 0 ? '<span class="chip chip-red">Toko Tutup</span>' : '')}
         </div>
         <div style="display:flex;align-items:center;gap:12px;">
           <span style="font-size:12.5px;font-weight:700;color:var(--navy);">${d.sold} item</span>
@@ -1655,7 +1662,7 @@ function exportStyledExcelWorkbook(mult, dailyData, totalSold, totalRev, peakDay
     const cQty = isPeak ? 12 : (isAlt ? 8 : 7);
     const cRev = isPeak ? 14 : (isAlt ? 10 : 9);
     const cStat = isPeak ? 12 : 11;
-    const statLabel = isPeak ? '★ HARI TERSIBUK' : (d.sold > 0 ? 'Normal' : 'Belum ada');
+    const statLabel = isPeak ? '★ HARI TERSIBUK' : (d.day === 'Sab' && d.sold === 0 ? 'Toko Tutup' : (d.sold > 0 ? 'Normal' : 'Belum ada'));
     s1Rows.push(`<row r="${r}" ht="20" customHeight="1">${xlsxNumCell(`A${r}`, i + 1, cNo)}${xlsxStrCell(`B${r}`, d.fullDay, cDay)}${xlsxNumCell(`C${r}`, d.sold, cQty)}${xlsxNumCell(`D${r}`, d.revenue, cRev)}${xlsxStrCell(`E${r}`, statLabel, cStat)}</row>`);
   });
 

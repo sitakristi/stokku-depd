@@ -65,15 +65,15 @@ function getDemoAccountData() {
     dailySales7d: [
       { day: 'Sen', sold: 14, revenue: 540000 },
       { day: 'Sel', sold: 19, revenue: 735000 },
-      { day: 'Rab', sold: 11, revenue: 425000 },
-      { day: 'Kam', sold: 20, revenue: 775000 },
-      { day: 'Jum', sold: 17, revenue: 660000 },
-      { day: 'Sab', sold: 28, revenue: 1085000 },
-      { day: 'Min', sold: 16, revenue: 615000 }
+      { day: 'Rab', sold: 15, revenue: 580000 },
+      { day: 'Kam', sold: 23, revenue: 890000 },
+      { day: 'Jum', sold: 26, revenue: 945000 },
+      { day: 'Sab', sold: 0, revenue: 0 },
+      { day: 'Min', sold: 28, revenue: 1085000 }
     ],
     salesHistory7d: [
-      { id: '006', day: 'Sab', channel: 'WA', channelFull: 'WhatsApp', customer: 'Ibu Ruth', items: [{ productId: 1, name: 'Bible Bingo', qty: 6, price: 45000 }, { productId: 2, name: 'Who Am I', qty: 4, price: 35000 }], totalItems: 10, totalPrice: 410000, status: 'sent' },
-      { id: '005', day: 'Sab', channel: 'SP', channelFull: 'Shopee', customer: 'Kak Grace', items: [{ productId: 1, name: 'Bible Bingo', qty: 8, price: 45000 }, { productId: 3, name: 'How Well Do You Know the Bible?', qty: 4, price: 50000 }], totalItems: 12, totalPrice: 560000, status: 'sent' },
+      { id: '006', day: 'Min', channel: 'WA', channelFull: 'WhatsApp', customer: 'Ibu Ruth', items: [{ productId: 1, name: 'Bible Bingo', qty: 6, price: 45000 }, { productId: 2, name: 'Who Am I', qty: 4, price: 35000 }], totalItems: 10, totalPrice: 410000, status: 'sent' },
+      { id: '005', day: 'Min', channel: 'SP', channelFull: 'Shopee', customer: 'Kak Grace', items: [{ productId: 1, name: 'Bible Bingo', qty: 8, price: 45000 }, { productId: 3, name: 'How Well Do You Know the Bible?', qty: 4, price: 50000 }], totalItems: 12, totalPrice: 560000, status: 'sent' },
       { id: '004', day: 'Jum', channel: 'IG', channelFull: 'Instagram', customer: 'Pak Andre', items: [{ productId: 2, name: 'Who Am I', qty: 7, price: 35000 }, { productId: 4, name: 'Head Band', qty: 5, price: 30000 }], totalItems: 12, totalPrice: 395000, status: 'sent' },
       { id: '003', day: 'Kam', channel: 'WA', channelFull: 'WhatsApp', customer: 'Bu Ester', items: [{ productId: 1, name: 'Bible Bingo', qty: 10, price: 45000 }, { productId: 4, name: 'Head Band', qty: 6, price: 30000 }], totalItems: 16, totalPrice: 630000, status: 'sent' },
       { id: '002', day: 'Sel', channel: 'SP', channelFull: 'Shopee', customer: 'Kak Daniel', items: [{ productId: 2, name: 'Who Am I', qty: 9, price: 35000 }, { productId: 3, name: 'How Well Do You Know the Bible?', qty: 5, price: 50000 }], totalItems: 14, totalPrice: 565000, status: 'sent' },
